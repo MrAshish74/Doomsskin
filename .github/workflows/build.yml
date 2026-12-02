@@ -48,7 +48,7 @@ jobs:
                   minSdk MIN_SDK
                   targetSdk TARGET_SDK
                   versionCode 1
-                  versionName "0.1"
+                  versionName "0.2"
               }
 
               compileOptions {
@@ -289,8 +289,6 @@ jobs:
                   <item name="com.maxmpz.audioplayer:colorAABgColor">#0B0B0D</item>
                   <item name="com.maxmpz.audioplayer:colorStroke">#2A2A30</item>
                   <item name="com.maxmpz.audioplayer:colorNavbarIcons">#B0B0B8</item>
-                  <item name="android:textColorPrimary">#FFFFFF</item>
-                  <item name="android:textColorSecondary">#A0A0A8</item>
 
                   <!-- Corners -->
                   <item name="com.maxmpz.audioplayer:corners_navbar">0dp</item>
@@ -396,8 +394,8 @@ jobs:
           mkdir out
           cp sdk/doomsskin/build/outputs/apk/debug/*.apk out/Doomsskin.apk
           cp sdk/doomsskin/stable-ids.txt out/stable-ids.txt || true
+          (cd sdk/poweramp_skin_sdk && zip -r ../../out/reference.zip reference_resources -x "*.png" "*.webp" "*.jpg" "*.9.png") || true
           gh release create "build-${{ github.run_number }}" out/* \
             --repo "${{ github.repository }}" \
             --title "Doomsskin build ${{ github.run_number }}" \
             --notes "Download Doomsskin.apk and install it."
-            
